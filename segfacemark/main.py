@@ -307,7 +307,7 @@ class IWNet(nn.Module):
                 wm_rgb_01 = watermarked_images * 0.5 + 0.5
                 cv_rgb_01 = cover_images * 0.5 + 0.5
                 loss_ssim = (1.0 - ssim_loss_fn(wm_rgb_01, cv_rgb_01)) * cfg.ssim_w
-                loss_total = loss_encoder + loss_noise_all * cfg.all_w + loss_gnn * cfg.gnn + loss_rgb + loss_ssim + avg_regional_loss
+                loss_total = loss_encoder + loss_noise_all * cfg.all_w + loss_gnn * cfg.gnn + loss_rgb + loss_ssim + 0.01 * avg_regional_loss
 
                 optimizer_encoder.zero_grad()
                 optimizer_decoder.zero_grad()
